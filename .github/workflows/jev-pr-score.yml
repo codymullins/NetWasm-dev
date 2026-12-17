@@ -1,0 +1,55 @@
+name: Jev PR Score
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+
+concurrency:
+  group: jev-pr-score-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    env:
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Check out trusted base revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          persist-credentials: false
+
+      - name: Score pull request with Jev
+        id: jev
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VENICE_API_KEY: ${{ secrets.VENICE_API_KEY }}
+        run: python3 .github/scripts/jev_pr_score.py comment.md
+
+      - name: Post or update the score comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          existing=$(gh api "repos/${REPO}/issues/${PR_NUMBER}/comments" --paginate --slurp \
+            --jq '[.[][] | select(.body | contains("<!-- jev-pr-score -->"))][0].id // empty')
+          if [ -n "$existing" ]; then
+            gh api --method PATCH "repos/${REPO}/issues/comments/${existing}" \
+              -F body=@comment.md > /dev/null
+            echo "Updated the existing Jev score comment."
+          else
+            gh pr comment "$PR_NUMBER" --repo "$REPO" --body-file comment.md
+            echo "Posted the Jev score comment."
+          fi
+
+      - name: Fail if Projects.md checks found violations
+        if: steps.jev.outputs.projects_md_valid == 'false'
+        run: |
+          echo "Projects.md changes must fix the issues listed in the PR score comment."
+          exit 1
