@@ -6,7 +6,7 @@ A curated list of projects, UI libraries, samples and demos built with or for [N
 
 | Name | Author | Description | GitHub |
 |---|---|---|---|
-| [NetWasm](https://www.netwasm.com/) | `zion-sati` | The project that started it all. Independent .NET compiler, CoreLib, runtime and SDK that compiles C# and .NET CIL to small standalone WebAssembly/WASI (AOT, built-in runtime and precise GC). | [🔗](https://github.com/zion-sati/NetWasm) |
+| [NetWasm](https://www.netwasm.com/) | `zion-sati` | The project that started it all. Independent C# 15/.NET toolchain and runtime for WebAssembly and WASI. Compiles .NET CIL ahead-of-time into standalone components with precise garbage collection, runtime async, NuGet compatibility and JavaScript interop. | [🔗](https://github.com/zion-sati/NetWasm) |
 | [SharpFlare](https://sebastienros.github.io/SharpFlare/) | `sebastienros` | Build Cloudflare Workers in C# / .NET, compiled ahead-of-time by NetWasm to tiny standalone WebAssembly modules with a Wrangler-ready bundle and full platform bindings. | [🔗](https://github.com/sebastienros/SharpFlare) |
 | [NetWasm.Libraries](https://github.com/zion-sati/NetWasm.Libraries) | `zion-sati` | Ported .NET standard library packages and NetWasm-authored browser APIs targeting `net10.0-netwasm`, on a pay-for-what-you-use model. | [🔗](https://github.com/zion-sati/NetWasm.Libraries) |
 
