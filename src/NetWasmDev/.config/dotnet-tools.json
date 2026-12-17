@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "isRoot": true,
+  "tools": {
+    "nwui.devserver": {
+      "version": "0.21.0",
+      "commands": [ "nwui-dev" ],
+      "rollForward": false
+    }
+  }
+}

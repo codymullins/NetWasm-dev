@@ -1,0 +1,69 @@
+﻿<Project Sdk="NetWasm.Sdk/0.17.1">
+  <PropertyGroup>
+    <TargetFramework>net11.0-netwasm</TargetFramework>
+    <!-- A browser app: JavaScript calls the [JSExport] methods in Program.cs. -->
+    <OutputType>JsModule</OutputType>
+    <NetWasmJavaScriptHosts>page</NetWasmJavaScriptHosts>
+    <!-- NetWasmGC: faster allocation and collection than the default Compact collector, for about 1.6 KB more
+         download (Brotli). Remove this line to keep Compact. -->
+    <NetWasmGarbageCollector>NetWasm</NetWasmGarbageCollector>
+    <!-- No type-names sidecar: the app does not read type names, so Release skips that download. -->
+    <NetWasmTypeNames>false</NetWasmTypeNames>
+    <RootNamespace>NetWasmDev</RootNamespace>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Brings NetWasm.UI, the .nwui template compiler and the nwui.dom browser module. -->
+    <PackageReference Include="Markdig" Version="1.6.0" />
+    <PackageReference Include="NwUi.Browser" Version="0.21.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Published at the site root: wwwroot\index.html becomes /index.html. -->
+    <Content Include="wwwroot\**" CopyToPublishDirectory="PreserveNewest" Link="%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Update="NetWasm.App.Ref" Version="0.17.1">
+      <IncludeAssets>compile; analyzers</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Update="NetWasm.App.Runtime" Version="0.17.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Update="NetWasm.Compiler.Tasks" Version="0.17.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Update="NetWasm.Hosting" Version="0.17.1">
+      <IncludeAssets>build; native; contentfiles; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Update="NetWasm.Hosting.Build" Version="0.17.1">
+      <IncludeAssets>build; native; contentfiles; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Update="NetWasm.Ref" Version="0.17.1">
+      <IncludeAssets>compile; analyzers</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Update="NetWasm.Runtime.Pack" Version="0.17.1">
+      <IncludeAssets>build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Update="NetWasm.Runtime.Wasm32" Version="0.17.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Update="NetWasm.Toolchain" Version="0.17.1">
+      <IncludeAssets>build; native; contentfiles; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\Projects.md" LogicalName="projects.md" />
+    <NetWasmJavaScriptModule Include="markdown.mjs" Module="app.markdown" />
+  </ItemGroup>
+</Project>
+

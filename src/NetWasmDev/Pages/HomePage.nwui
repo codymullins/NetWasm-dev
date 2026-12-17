@@ -1,0 +1,59 @@
+@using System.IO
+@using System.Runtime.InteropServices.JavaScript
+@using Markdig
+@using NetWasm.UI.Browser
+
+<div class="home-page">
+    <section class="intro" aria-labelledby="intro-title">
+        <p class="eyebrow">NetWasm / Community</p>
+        <h1 id="intro-title">Awesome NetWasm projects<span>.</span></h1>
+        <p class="intro-copy">Projects built with NetWasm, submitted by the community.</p>
+    </section>
+
+    <section class="contribute" aria-labelledby="contribute-title">
+        <div class="contribute-copy">
+            <h2 id="contribute-title">Add your project</h2>
+            <p>
+                Edit <a href="@ProjectLinks.ProjectsFile" target="_blank" rel="noopener noreferrer">Projects.md</a> on GitHub and open a pull request.
+            </p>
+        </div>
+        <a class="contribute-link" href="@ProjectLinks.EditProjectsFile" target="_blank" rel="noopener noreferrer">
+            Add project <span aria-hidden="true">↗</span>
+        </a>
+    </section>
+
+    <section id="projects" class="projects" aria-labelledby="projects-title">
+        <div class="section-heading">
+            <p class="eyebrow">Index</p>
+            <h2 id="projects-title">Projects</h2>
+        </div>
+        <div @ref="projectsContent" class="markdown-body"></div>
+    </section>
+</div>
+
+@code {
+    private static readonly MarkdownPipeline MarkdownPipeline = new MarkdownPipelineBuilder()
+        .UseAdvancedExtensions()
+        .DisableHtml()
+        .Build();
+
+    partial void OnInit() => OnMount(RenderProjects);
+
+    private void RenderProjects()
+    {
+        if (projectsContent is null)
+            return;
+
+        using var stream = typeof(HomePage).Assembly.GetManifestResourceStream("projects.md");
+        if (stream is null)
+            return;
+
+        using var reader = new StreamReader(stream);
+        var html = Markdown.ToHtml(reader.ReadToEnd(), MarkdownPipeline);
+        using var element = BrowserDom.GetHandle(projectsContent);
+        RenderMarkdown(element, html);
+    }
+
+    [JSImport("renderMarkdown", "app.markdown")]
+    private static extern void RenderMarkdown(JSObject element, string html);
+}
