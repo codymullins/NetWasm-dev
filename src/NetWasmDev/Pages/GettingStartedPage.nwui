@@ -1,0 +1,29 @@
+<div class="getting-started-page">
+    <section class="intro" aria-labelledby="getting-started-title">
+        <p class="eyebrow">NetWasm / Getting Started</p>
+        <h1 id="getting-started-title">Build with NetWasm<span>.</span></h1>
+        <p class="intro-copy">Start from the platform guide or build your next website with a ready-made template.</p>
+    </section>
+
+    <section class="getting-started-content" aria-label="Getting started resources">
+        <article class="resource-card">
+            <div>
+                <h2>Want to get started with NetWasm?</h2>
+                <p>Read the guides, documentation, and examples on the NetWasm website.</p>
+            </div>
+            <a class="resource-link" href="@ProjectLinks.NetWasmWebsite" target="_blank" rel="noopener noreferrer">
+                Visit netwasm.com <span aria-hidden="true">↗</span>
+            </a>
+        </article>
+
+        <article class="resource-card">
+            <div>
+                <h2>Want to create your next website with NetWasm?</h2>
+                <p>Check out the NetWasm.UI templates and follow the getting started guide.</p>
+            </div>
+            <a class="resource-link" href="@ProjectLinks.GettingStartedTemplate" target="_blank" rel="noopener noreferrer">
+                View UI templates <span aria-hidden="true">↗</span>
+            </a>
+        </article>
+    </section>
+</div>

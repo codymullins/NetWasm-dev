@@ -24,6 +24,7 @@
   </PropertyGroup>
 	<ItemGroup>
 		<NetWasmUIPrerenderRoute Include="/" />
+		<NetWasmUIPrerenderRoute Include="/getting-started" />
 	</ItemGroup>
   <ItemGroup>
     <!-- Brings NetWasm.UI, the .nwui template compiler and the nwui.dom browser module. -->
