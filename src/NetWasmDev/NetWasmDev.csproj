@@ -13,6 +13,16 @@
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
+
+  <!-- Publish-time prerendering: each route is rendered into its own page (index.html, basics.html, kv.html),
+      which the server returns for that path, so content shows before the Wasm has loaded. Other paths get the bare
+      shell.html and render once the Wasm has loaded. -->
+  <PropertyGroup>
+	  <NetWasmUIPrerender>true</NetWasmUIPrerender>
+	  <NetWasmUIPrerenderExport>prerender</NetWasmUIPrerenderExport>
+	  <NetWasmUIHydrate>true</NetWasmUIHydrate>
+  </PropertyGroup>
+	
   <ItemGroup>
     <!-- Brings NetWasm.UI, the .nwui template compiler and the nwui.dom browser module. -->
     <PackageReference Include="Markdig" Version="1.6.0" />
