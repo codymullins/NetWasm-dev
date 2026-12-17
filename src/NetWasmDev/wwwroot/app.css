@@ -47,7 +47,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .markdown-body h2 { font-size: 1.4rem; }
 .markdown-body h3 { font-size: 1.15rem; }
 .markdown-body p { margin: 1rem 0; }
-.markdown-body a { color: var(--text); font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.markdown-body a { color: var(--text); font-weight: 600; text-decoration: none; }
 .markdown-body a:hover { background: var(--accent); }
 .markdown-body ul, .markdown-body ol { margin: 1rem 0; padding-left: 1.5rem; }
 .markdown-body li { margin: .65rem 0; padding-left: .25rem; }
