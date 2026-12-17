@@ -1,7 +1,6 @@
+@using System
 @using System.IO
-@using System.Runtime.InteropServices.JavaScript
 @using Markdig
-@using NetWasm.UI.Browser
 
 <div class="home-page">
     <section class="intro" aria-labelledby="intro-title">
@@ -27,7 +26,7 @@
             <p class="eyebrow">Index</p>
             <h2 id="projects-title">Projects</h2>
         </div>
-        <div @ref="projectsContent" class="markdown-body"></div>
+        @render(projectList)
     </section>
 </div>
 
@@ -37,23 +36,21 @@
         .DisableHtml()
         .Build();
 
-    partial void OnInit() => OnMount(RenderProjects);
+    private Node projectList = null!;
 
-    private void RenderProjects()
+    partial void OnInit()
     {
-        if (projectsContent is null)
-            return;
-
-        using var stream = typeof(HomePage).Assembly.GetManifestResourceStream("projects.md");
-        if (stream is null)
-            return;
-
+        using var stream = typeof(HomePage).Assembly.GetManifestResourceStream("projects.md")
+            ?? throw new InvalidOperationException("The embedded Projects.md resource is missing.");
         using var reader = new StreamReader(stream);
-        var html = Markdown.ToHtml(reader.ReadToEnd(), MarkdownPipeline);
-        using var element = BrowserDom.GetHandle(projectsContent);
-        RenderMarkdown(element, html);
+        var html = Markdown.ToHtml(reader.ReadToEnd(), MarkdownPipeline)
+            .Replace(
+                "<a href=",
+                "<a target=\"_blank\" rel=\"noopener noreferrer\" href=",
+                StringComparison.Ordinal);
+        projectList = new Template(
+            "<div id=\"projects-content\" class=\"markdown-body\">" + html + "</div>")
+            .Clone()
+            .Root;
     }
-
-    [JSImport("renderMarkdown", "app.markdown")]
-    private static extern void RenderMarkdown(JSObject element, string html);
 }

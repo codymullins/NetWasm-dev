@@ -19,7 +19,7 @@
       shell.html and render once the Wasm has loaded. -->
   <PropertyGroup>
 	  <NetWasmUIPrerender>true</NetWasmUIPrerender>
-	  <NetWasmUIPrerenderExport>prerender</NetWasmUIPrerenderExport>
+	  <NetWasmUIPrerenderExport>start</NetWasmUIPrerenderExport>
 	  <NetWasmUIHydrate>true</NetWasmUIHydrate>
   </PropertyGroup>
 	<ItemGroup>
@@ -75,7 +75,6 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="..\..\Projects.md" LogicalName="projects.md" />
-    <NetWasmJavaScriptModule Include="markdown.mjs" Module="app.markdown" />
   </ItemGroup>
 </Project>
 
