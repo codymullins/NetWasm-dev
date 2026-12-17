@@ -9,7 +9,6 @@ A curated list of projects, UI libraries, samples and demos built with or for [N
 | [NetWasm](https://www.netwasm.com/) | by zion-sati | The project that started it all. Independent .NET compiler, CoreLib, runtime and SDK that compiles C# and .NET CIL to small standalone WebAssembly/WASI (AOT, built-in runtime and precise GC). | [🔗](https://github.com/zion-sati/NetWasm) |
 | [SharpFlare](https://sebastienros.github.io/SharpFlare/) | by sebastienros | Build Cloudflare Workers in C# / .NET, compiled ahead-of-time by NetWasm to tiny standalone WebAssembly modules with a Wrangler-ready bundle and full platform bindings. | [🔗](https://github.com/sebastienros/SharpFlare) |
 | [NetWasm.Libraries](https://github.com/zion-sati/NetWasm.Libraries) | by zion-sati | Ported .NET standard library packages and NetWasm-authored browser APIs targeting `net10.0-netwasm`, on a pay-for-what-you-use model. | [🔗](https://github.com/zion-sati/NetWasm.Libraries) |
-| [NetWasm.Hosts](https://github.com/zion-sati/NetWasm.Hosts) | by zion-sati | Run NetWasm `wasi:http` services on hosts that do not run Wasm components directly, such as Cloudflare Workers; `dotnet publish` writes what the host runs. | [🔗](https://github.com/zion-sati/NetWasm.Hosts) |
 
 ## UI Libraries
 
@@ -32,3 +31,4 @@ A curated list of projects, UI libraries, samples and demos built with or for [N
 | [Dnet.NetWasm Showcase](https://datalnet.com/netwasm/) | by ValdtechSSO | Live showcase of the Dnet.NetWasm component library, including the `BlgGrid` data grid, themes, image lab and trace viewer. | [🔗](https://github.com/ValdtechSSO/DnetNetWasmUI) |
 | [NetWasm Scheduler](https://james-j-li.github.io/netwasm-scheduler/) | by james-j-li | C# scheduling engine with a smooth WebAssembly resource timeline (NetWasm.UI), shown with 20,000 events, plus feature demos. | [🔗](https://github.com/james-j-li/netwasm-scheduler) |
 | [RegexStorm](https://regexstorm.netwasm.com) | by zion-sati | A .NET regular expression tester that runs entirely in the browser, built with C# and NetWasm. | [🔗](https://github.com/zion-sati/RegexStorm) |
+| [NetWasm Cloudflare Workers Samples](https://netwasm-poc.mailpost.workers.dev/) | by michielpost | A NetWasm.UI client and SharpFlare worker demonstrating Cloudflare Workers features in C#: JSON responses, KV, R2, Queues, the Cache API, cron triggers and bearer-token auth. | [🔗](https://github.com/michielpost/NetWasm-poc) |
