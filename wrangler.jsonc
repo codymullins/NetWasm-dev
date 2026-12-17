@@ -3,7 +3,7 @@
   "name": "netwasm-dev",
   "compatibility_date": "2026-12-17",
   "build": {
-    "command": "dotnet publish ./src/NetWasmDev/NetWasmDev.csproj --configuration Release"
+    "command": "bash ./build.sh"
   },
   "assets": {
     "directory": "./src/NetWasmDev/bin/Release/net10.0-netwasm/publish"
