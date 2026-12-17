@@ -22,7 +22,9 @@
 	  <NetWasmUIPrerenderExport>prerender</NetWasmUIPrerenderExport>
 	  <NetWasmUIHydrate>true</NetWasmUIHydrate>
   </PropertyGroup>
-	
+	<ItemGroup>
+		<NetWasmUIPrerenderRoute Include="/" />
+	</ItemGroup>
   <ItemGroup>
     <!-- Brings NetWasm.UI, the .nwui template compiler and the nwui.dom browser module. -->
     <PackageReference Include="Markdig" Version="1.6.0" />
